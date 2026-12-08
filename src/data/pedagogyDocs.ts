@@ -96,11 +96,11 @@ export const DEPLOYMENT_STEPS = [
   {
     step: '4. Build Produksi Statis',
     command: 'npm run build',
-    detail: 'Menghasilkan folder dist/ berisi file HTML, CSS, dan JS statis tanpa memerlukan backend maupun API key.',
+    detail: 'Menghasilkan folder dist/ dengan path aset relatif (./) sehingga aman untuk domain utama maupun subpath GitHub Pages.',
   },
   {
-    step: '5. Publikasi ke GitHub Pages',
-    command: 'Atur base: "./" di vite.config.ts bila deploy di subpath repo, lalu push dist/ ke branch gh-pages',
-    detail: 'Dapat menggunakan GitHub Actions (actions/deploy-pages) atau mengunggah isi folder dist/ ke hosting statis apa saja (GitHub Pages, Netlify, Vercel, atau server sekolah).',
+    step: '5. Publikasi Otomatis via GitHub Actions',
+    command: 'git add . && git commit -m "Deploy MPI" && git push origin main',
+    detail: 'Workflow .github/workflows/deploy.yml sudah tersedia di proyek. Setelah push ke branch main/master (atau klik "Run workflow" di tab Actions), GitHub Pages akan otomatis membangun dan menerbitkan situs.',
   },
 ];
